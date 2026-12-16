@@ -1,0 +1,73 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in go-ghostprotocol
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! Please do **not** include private paths, character IDs, tokens, or credentials.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the bug clearly, including expected vs. actual behavior.
+      placeholder: Tell us what you saw...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Provide a minimal Go snippet or steps to reproduce.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - CLI Discovery (ResolveCLI / ResolveCLIWithEnv)
+        - Process Detection (procwatch)
+        - Subprocess Helpers (procutil)
+        - Wine / Lutris / Proton Runtime
+        - GhostProtocol Client / Telemetry Parsing
+        - Build / CI
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Linux (Native / Wine / Proton)
+        - Linux (WSL)
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version or Commit
+      description: Module tag (e.g. v0.1.0) or git commit SHA.
+      placeholder: e.g., v0.1.0 or commit SHA
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission Checks
+      options:
+        - label: I searched existing issues to avoid filing a duplicate.
+          required: false
+        - label: I confirmed no tokens, credentials, or private operator data are included.
+          required: true

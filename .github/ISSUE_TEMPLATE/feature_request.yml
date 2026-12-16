@@ -1,0 +1,42 @@
+name: Feature Request
+description: Suggest a new feature or enhancement for go-ghostprotocol
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Motivation
+      description: What workflow, platform, or discovery gap does this request address?
+      placeholder: I'm trying to...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the API or behavior you would like to see.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Package
+      options:
+        - ghostprotocol (CLI Discovery / Client)
+        - procwatch
+        - procutil
+        - Documentation / Build / CI
+        - Other
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Add consumer repo links (reapers-helper, ghost-reaper) or GhostProtocol notes.
+    validations:
+      required: false
